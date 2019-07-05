@@ -16,7 +16,7 @@ Navegue até a pasta de preferência
 
 Execute o comando (É necessário ter o git instalado em sua máquina):
 
-```git clone https://github.com/JhonnatanMesquita/Phaser3-ES6-Starter.git```
+```git clone https://github.com/JhonnatanMesquita/PhaserGame-teste.git```
 
 Ou baixe este repositório e extraia na pasta de sua preferência
 
