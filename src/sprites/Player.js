@@ -116,22 +116,22 @@ export default class extends Phaser.Sprite {
 
   moveRight () {
     this.body.velocity.x = this.playerSpeed // jogador se moverá de acordo com a velocidade estipulada no inicio do codigo "150"
-    this.scale.x = 1 // define a direção do player
+    this.scale.x = 2 // define a direção do player
     if (this.body.blocked.down && !this.player_sword_attack) { // se o jogador estiver colidindo com o chão e não estiver realizando um ataque a animação de andar à direita será executada
       this.animations.play('right') // essa condição previne que a animação de ataque não seja executada
     }
-    if (this.facing != 'right') { // se o player não estiver olhando para a direita, ele passará a olhar
+    if (this.facing !== 'right') { // se o player não estiver olhando para a direita, ele passará a olhar
       this.facing = 'right'
     }
   }
 
   moveLeft () {
     this.body.velocity.x = -this.playerSpeed
-    this.scale.x = -1 // define a direção do player, dessa maneira o player muda de direção
+    this.scale.x = -2 // define a direção do player, dessa maneira o player muda de direção
     if (this.body.blocked.down && !this.player_sword_attack) {
       this.animations.play('left')
     }
-    if (this.facing != 'left') {
+    if (this.facing !== 'left') {
       this.facing = 'left'
     }
   }
@@ -158,7 +158,7 @@ export default class extends Phaser.Sprite {
       this.player_sword_attack = true
       this.atackHb.body.enable = true
     }
-    if (this.scale.x === -1) {
+    if (this.scale.x === -2) {
       this.dirAtack = -30 // usado para alinhar o hitbox de acordo com a direção do player
     } else {
       this.dirAtack = 0

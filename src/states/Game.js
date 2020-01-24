@@ -2,11 +2,13 @@
 import Phaser from 'phaser'
 import Player from '../sprites/Player'
 import Enemy from '../sprites/Enemy'
-import Joystick from '../plugins/Joystick';
 
 export default class extends Phaser.State {
-  init () { }
-  preload () { }
+  init () {
+  }
+
+  preload () {
+  }
 
   create () {
 
@@ -25,26 +27,34 @@ export default class extends Phaser.State {
     // game.physics.arcade.checkCollision.down = false;
 
     this.bgLayer.resizeWorld()
+    this.game.world.setBounds(0, 0, this.groundLayer.width.valueOf(), this.groundLayer.height.valueOf())
+
+    this.bgLayer.setScale(2)
+    this.groundLayer.setScale(2)
+    this.jumpLayer.setScale(2)
 
     this.player = new Player({
       game: this.game,
-      x: 50,
-      y: 50,
+      x: 130,
+      y: 125,
       asset: 'hero'
     })
 
     this.enemy = new Enemy({
       game: this.game,
-      x: 300,
-      y: 50,
+      x: 400,
+      y: 125,
       asset: 'hero2'
     })
 
-    if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
-      this.joystick = new Joystick(this.game)
-    }
+    this.player.scale.set(2, 2)
+    this.enemy.scale.set(2, 2)
+
+    this.game.camera.setSize(300, 300)
 
     this.game.camera.follow(this.player)
+
+    this.reset = this.game.input.keyboard.addKey(Phaser.Keyboard.R)
   }
 
   update () {
@@ -59,22 +69,9 @@ export default class extends Phaser.State {
     } else {
       this.player.onWall = false
     }
-    if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {   
-      if (this.joystick.btnJump) {
-        this.player.jump()
-      }
-      if (this.joystick.btnDash) {
-        this.player.dash()
-      }
-      if (this.joystick.btnAtk) {
-        this.player.attack()
-      }
-      if (this.joystick.btnLeft) {
-        this.player.moveLeft()
-      }
-      if (this.joystick.btnRight) {
-        this.player.moveRight()
-      }
+
+    if (this.reset.isDown) {
+      this.game.state.restart()
     }
   }
 
