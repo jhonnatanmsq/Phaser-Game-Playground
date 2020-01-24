@@ -27,7 +27,6 @@ export default class extends Phaser.State {
     // game.physics.arcade.checkCollision.down = false;
 
     this.bgLayer.resizeWorld()
-    this.game.world.setBounds(0, 0, this.groundLayer.width.valueOf(), this.groundLayer.height.valueOf())
 
     this.bgLayer.setScale(2)
     this.groundLayer.setScale(2)
@@ -50,7 +49,7 @@ export default class extends Phaser.State {
     this.player.scale.set(2, 2)
     this.enemy.scale.set(2, 2)
 
-    this.game.camera.setSize(300, 300)
+    this.game.camera.setSize(600, 550)
 
     this.game.camera.follow(this.player)
 

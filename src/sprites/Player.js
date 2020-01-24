@@ -20,13 +20,14 @@ export default class extends Phaser.Sprite {
     this.canJump = true
     this.onWall = false
 
+
     // configs da jogabilidade
     this.facing = 'right' // direção que o player vai começar olhando no game
     this.dashVel = 1500 // definindo a velocidade do Dash
-    this.playerSpeed = 150 // definindo a velocidade do player
+    this.playerSpeed = 350 // definindo a velocidade do player
     this.dashDist = 500 // definindo a distancia que o dash vai percorrer
     this.playerDalay = 500 // Dalay para o player executaras ações de pular, atacar e Dash
-    this.jumpPlayer = 350 // definindo o tamanho do pulo do player
+    this.jumpPlayer = 450 // definindo o tamanho do pulo do player
 
     this.atackHb = game.add.sprite(150, 250, null) // hit box do atack
     this.game.physics.arcade.enable(this.atackHb)
@@ -141,12 +142,12 @@ export default class extends Phaser.Sprite {
       this.body.velocity.x = this.dashDist * this.scale.x // distancia e direção que o player vai se deslocar
       this.dashTimer = this.game.time.now + this.playerDalay // impõe um delay para fazer o dash novamente, 500ms
       if (this.facing != 'right') {
-        this.body.velocity.x -= 150
+        this.body.velocity.x -= 300
         this.oldPos = this.x // pega a posição que o player executou o dash
         this.dashingRight = false
         this.dashingLeft = true // executa o dash para a esquerda
-      } else if (this.facing != 'left') {
-        this.body.velocity.x += 150
+      } else if (this.facing !== 'left') {
+        this.body.velocity.x += 300
         this.oldPos = this.x // pega a posição que o player executou o dash
         this.dashingLeft = false
         this.dashingRight = true // executa o dash para a direita
@@ -173,7 +174,7 @@ export default class extends Phaser.Sprite {
     this.atackHb.body.enable = false
   }
   jump () {
-    if ((this.canJump && this.body.blocked.down) || this.onWall && this.game.time.now > this.jumpTimer) { // se o player estiver na parede ou se puder pular
+    if (((this.canJump && this.body.blocked.down) || this.onWall) && this.game.time.now > this.jumpTimer) { // se o player estiver na parede ou se puder pular
       this.jumpTimer = this.game.time.now + this.playerDalay // impõe um delay para fazer o pulo novamente, 500ms
       this.animations.play('jump') // executa a animação de pulo
       if (this.onWall) {
