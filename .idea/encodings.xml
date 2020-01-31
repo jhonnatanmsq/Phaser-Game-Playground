@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
-  <component name="Encoding" addBOMForNewFiles="with NO BOM" />
+  <component name="Encoding" addBOMForNewFiles="with NO BOM">
+    <file url="file://C:/repos/agenda-intranet-rest/src/main/resources/formulario_en.properties" charset="UTF-8" />
+    <file url="file://C:/repos/agenda-intranet-rest/src/main/resources/formulario_es.properties" charset="UTF-8" />
+    <file url="file://C:/repos/agenda-intranet-rest/src/main/resources/formulario_fr.properties" charset="UTF-8" />
+    <file url="file://C:/repos/agenda-intranet-rest/src/main/resources/formulario_pt.properties" charset="UTF-8" />
+  </component>
 </project>

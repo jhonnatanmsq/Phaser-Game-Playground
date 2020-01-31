@@ -1,7 +1,7 @@
 import Phaser from 'phaser'
 
 export default class extends Phaser.Sprite {
-  constructor ({ game, x, y, asset }) {
+  constructor ({game, x, y, asset}) {
     super(game, x, y, asset)
     this.anchor.setTo(0.5)
 
@@ -20,7 +20,6 @@ export default class extends Phaser.Sprite {
     this.canJump = true
     this.onWall = false
 
-
     // configs da jogabilidade
     this.facing = 'right' // direção que o player vai começar olhando no game
     this.dashVel = 1500 // definindo a velocidade do Dash
@@ -29,12 +28,12 @@ export default class extends Phaser.Sprite {
     this.playerDalay = 500 // Dalay para o player executaras ações de pular, atacar e Dash
     this.jumpPlayer = 450 // definindo o tamanho do pulo do player
 
-    this.atackHb = game.add.sprite(150, 250, null) // hit box do atack
-    this.game.physics.arcade.enable(this.atackHb)
-    this.atackHb.body.setSize(15, 25, 84, 84)
-    this.atackHb.body.allowGravity = false // A hitbox não é afetada pela gravidade e não se move (ela se movimenta com base o eixo X do player)
-    this.atackHb.body.immovable = true
-    this.atackHb.body.enable = false
+    this.attackHb = game.add.sprite(150, 250, null) // hit box do attack
+    this.game.physics.arcade.enable(this.attackHb)
+    this.attackHb.body.setSize(15, 25, 84, 84)
+    this.attackHb.body.allowGravity = false // A hitbox não é afetada pela gravidade e não se move (ela se movimenta com base o eixo X do player)
+    this.attackHb.body.immovable = true
+    this.attackHb.body.enable = false
 
     this.cursors = game.input.keyboard.createCursorKeys() // variavel responsavel por capturar os comandos do teclado
     this.jumpButton = game.input.keyboard.addKey(Phaser.Keyboard.Z) // setando o pulo para o botão 'Z'
@@ -65,6 +64,11 @@ export default class extends Phaser.Sprite {
       this.dash()
     }
 
+    if (this.onWall) {
+      this.animations.play('onWall')
+      this.scale.x *= 1
+    }
+
     if (this.dashingLeft && (this.oldPos - this.x < 100)) { // Dash para a esquerda. A condição entre parenses é para deixar o dash mais suave
       this.animations.play('dash')
 
@@ -93,14 +97,14 @@ export default class extends Phaser.Sprite {
     if (this.atkButton.isDown) { // ativa o ataque, e a sua hitbox
       if (!this.player_sword_attack && this.game.time.now > this.atkTimer && !this.dashingRight && !this.dashingLeft && !this.onWall) {
         this.player_sword_attack = true
-        this.atackHb.body.enable = true
+        this.attackHb.body.enable = true
       }
     }
 
-    if (this.player_sword_attack) { // executa o atack durante 400ms, depois o para
+    if (this.player_sword_attack) { // executa o attack durante 400ms, depois o para
       this.atkTimer = this.game.time.now + this.playerDalay // impõe um dalay para executar o ataque novamente
-      this.attack()
-      this.game.time.events.add(Phaser.Timer.SECOND * 0.4, this.attack_stop, this)
+      this.atack()
+      this.game.time.events.add(Phaser.Timer.SECOND * 0.4, this.attackStop, this)
     }
   }
 
@@ -110,6 +114,7 @@ export default class extends Phaser.Sprite {
     this.animations.add('jump', [14, 15, 16, 17, 18, 19, 20, 21, 22, 23], 15, false)
     this.animations.add('idle', [0, 1, 2, 3], 6, true)
     this.animations.add('dash', [24, 25, 26, 27], 6, true)
+    this.animations.add( 'onWall', [79,80], 6, true)
 
     this.animations.add('attack', [49, 50, 51, 52], 6, false)
     this.animations.add('attack2', [53, 54, 55, 56, 57, 58], 6, false)
@@ -141,7 +146,7 @@ export default class extends Phaser.Sprite {
     if (this.game.time.now > this.dashTimer && !this.body.blocked.left && !this.body.blocked.right) {
       this.body.velocity.x = this.dashDist * this.scale.x // distancia e direção que o player vai se deslocar
       this.dashTimer = this.game.time.now + this.playerDalay // impõe um delay para fazer o dash novamente, 500ms
-      if (this.facing != 'right') {
+      if (this.facing !== 'right') {
         this.body.velocity.x -= 300
         this.oldPos = this.x // pega a posição que o player executou o dash
         this.dashingRight = false
@@ -154,25 +159,28 @@ export default class extends Phaser.Sprite {
       }
     }
   }
-  attack () {
+
+  atack () {
     if (!this.player_sword_attack && this.game.time.now > this.atkTimer && !this.dashingRight && !this.dashingLeft && !this.onWall) {
       this.player_sword_attack = true
-      this.atackHb.body.enable = true
+      this.attackHb.body.enable = true
     }
     if (this.scale.x === -2) {
-      this.dirAtack = -30 // usado para alinhar o hitbox de acordo com a direção do player
+      this.dirAttack = -30 // usado para alinhar o hitbox de acordo com a direção do player
     } else {
-      this.dirAtack = 0
+      this.dirAttack = 0
     }
 
     this.animations.play('attack') // executa a animação de ataque
-    this.atackHb.body.x = this.x + 8 + this.dirAtack // posiciona o hitbox do ataque no eixo X e Y do player, de acordo com a direção do player
-    this.atackHb.body.y = this.y - 10
+    this.attackHb.body.x = this.x + 8 + this.dirAttack // posiciona o hitbox do ataque no eixo X e Y do player, de acordo com a direção do player
+    this.attackHb.body.y = this.y - 10
   }
-  attack_stop () {
+
+  attackStop () {
     this.player_sword_attack = false
-    this.atackHb.body.enable = false
+    this.attackHb.body.enable = false
   }
+
   jump () {
     if (((this.canJump && this.body.blocked.down) || this.onWall) && this.game.time.now > this.jumpTimer) { // se o player estiver na parede ou se puder pular
       this.jumpTimer = this.game.time.now + this.playerDalay // impõe um delay para fazer o pulo novamente, 500ms
@@ -186,6 +194,7 @@ export default class extends Phaser.Sprite {
       // this.buttonJump.frame = 0;
     }
   }
+
   death (player, enemy) {
     player.kill()
     player.body.enable = false

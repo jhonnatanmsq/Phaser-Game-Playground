@@ -61,7 +61,7 @@ export default class extends Phaser.State {
     this.onWall = this.game.physics.arcade.collide(this.player, this.jumpLayer) // setando a colisão do player com a layer jumpLayer
 
     this.game.physics.arcade.collide(this.player, this.enemy, this.player.death, null, this) // se o jogador colidir com o inimigo a função 'death' é executada
-    this.game.physics.arcade.collide(this.player.atackHb, this.enemy, this.enemy.enemyKill, null, this) // se o inimigo colidir com a hitbox do atack a função 'enemyKill' é executada
+    this.game.physics.arcade.collide(this.player.attackHb, this.enemy, this.enemy.enemyKill, null, this) // se o inimigo colidir com a hitbox do atack a função 'enemyKill' é executada
 
     if (this.onWall) {
       this.player.onWall = true
@@ -80,9 +80,9 @@ export default class extends Phaser.State {
       // this.game.debug.spriteInfo(this.player, 32, 32)
       this.game.debug.body(this.player) // hitbox do player
 
-      if (this.player.atackHb.body.enable) {
-        this.game.debug.body(this.player.atackHb)
-      } // hitbox do atack
+      if (this.player.attackHb.body.enable) {
+        this.game.debug.body(this.player.attackHb)
+      } // hitbox do attack
     }
   }
 }
